@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Script/Common/KanbanGirl.gd" id="1_girl"]
+[ext_resource type="Texture2D" path="res://Resource/Picture/看板娘1.png" id="2_tex"]
+
+[node name="KanbanGirl" type="TextureRect"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 178.0
+offset_bottom = 178.0
+mouse_filter = 2
+texture = ExtResource("2_tex")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1_girl")

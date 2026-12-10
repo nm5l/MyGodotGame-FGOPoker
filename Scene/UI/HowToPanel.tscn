@@ -1,0 +1,93 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Script/UI/HowToPanel.gd" id="1_howto"]
+[ext_resource type="Theme" path="res://Resource/UITheme/PixelTheme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://Resource/Picture/牌型图.png" id="3_chart"]
+
+[node name="HowToPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_howto")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 70.0
+offset_right = 696.0
+offset_bottom = 1210.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.4, 0.08, 1)
+theme_override_font_sizes/font_size = 44
+text = "玩法说明"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="Content" type="VBoxContainer" parent="Panel/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="HowToBody" type="Label" parent="Panel/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "每轮随机发 2 张底牌 + 5 张公共牌。
+从公共牌中挑选恰好 3 张，与底牌拼成 5 张牌型。
+选满 3 张会自动结算，无需确认。
+
+牌型越大，得分与加时越多；倒计时归零游戏结束。
+连续打出「一对」及以上会累积连击倍率；
+选到本轮 10 种组合里的最高牌型，还能获得完美 ×1.25。
+
+操作：点击公共牌选中 / 取消（最多 3 张）。
+左下角按钮可暂停，暂停界面里能切换音乐、音效或查看说明。"
+autowrap_mode = 3
+
+[node name="ChartTitle" type="Label" parent="Panel/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.4, 0.08, 1)
+theme_override_font_sizes/font_size = 26
+text = "牌型速查"
+horizontal_alignment = 1
+
+[node name="Chart" type="TextureRect" parent="Panel/VBox/Scroll/Content"]
+custom_minimum_size = Vector2(600, 337)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_chart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloseButton" type="Button" parent="Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+text = "知道了"

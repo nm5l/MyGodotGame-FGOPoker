@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://p3hcmp1r85gy"]
+
+[ext_resource type="Script" uid="uid://bt8t6iovhgdbg" path="res://Script/Menu/MainMenu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://Resource/UITheme/PixelTheme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://0oyo6oqp0q6q" path="res://Resource/Picture/background.png" id="3_bg"]
+[ext_resource type="PackedScene" path="res://Scene/Common/KanbanGirl.tscn" id="4_girl"]
+[ext_resource type="PackedScene" path="res://Scene/UI/HowToPanel.tscn" id="5_howto"]
+[ext_resource type="PackedScene" path="res://Scene/UI/SettingsPanel.tscn" id="6_settings"]
+
+[node name="MainMenu" type="Control" unique_id=179622818]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1588907779]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="WhiteMask" type="ColorRect" parent="." unique_id=1085909650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.2)
+
+[node name="Title" type="Label" parent="." unique_id=440657928]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 86.0
+offset_bottom = 226.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.12, 0.04, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 58
+text = "命运/玩HAJIMI纸牌"
+horizontal_alignment = 1
+
+[node name="KanbanGirl" parent="." unique_id=509870428 instance=ExtResource("4_girl")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 130.0
+offset_top = 264.0
+offset_right = 590.0
+offset_bottom = 724.0
+clickable = true
+
+[node name="VoiceSubtitle" type="Label" parent="." unique_id=754553179]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 110.0
+offset_top = 190.0
+offset_right = 570.0
+offset_bottom = 258.0
+theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.24, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "语音字幕"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="MenuPanel" type="PanelContainer" parent="." unique_id=549166451]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 740.0
+offset_right = 630.0
+offset_bottom = 1130.0
+
+[node name="MenuBox" type="VBoxContainer" parent="MenuPanel" unique_id=1169599053]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="StartButton" type="Button" parent="MenuPanel/MenuBox" unique_id=1510806437]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "开始游戏"
+
+[node name="HelpButton" type="Button" parent="MenuPanel/MenuBox" unique_id=1684389992]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "玩法说明"
+
+[node name="SettingsButton" type="Button" parent="MenuPanel/MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "设置"
+
+[node name="QuitButton" type="Button" parent="MenuPanel/MenuBox" unique_id=383892929]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "退出游戏"
+
+[node name="Watermark" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -32.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.42)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.18)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = "Developed by 空集L"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="SettingsPanel" parent="." instance=ExtResource("6_settings")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="HowToPanel" parent="." unique_id=1482836055 instance=ExtResource("5_howto")]
+unique_name_in_owner = true
+layout_mode = 1
+
